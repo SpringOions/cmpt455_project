@@ -1,0 +1,16 @@
+# Data files (dataset must not be in the repo)
+*.csv
+*.csv.gz
+*.xlsx
+*.zip
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Folders created by 01_data_pipeline.ipynb
+outputs/
+ncdb_source_cache/
+
+# Colab / Jupyter clutter
+.ipynb_checkpoints/
