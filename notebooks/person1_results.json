@@ -1,0 +1,161 @@
+{
+  "kmeans": {
+    "best_k": 2,
+    "scores": [
+      {
+        "k": 2,
+        "silhouette": 0.1452,
+        "davies_bouldin": 2.294,
+        "inertia": 658484.4348,
+        "smallest_cluster_%": 20.5984
+      },
+      {
+        "k": 3,
+        "silhouette": 0.1356,
+        "davies_bouldin": 2.436,
+        "inertia": 620617.685,
+        "smallest_cluster_%": 9.1881
+      },
+      {
+        "k": 4,
+        "silhouette": 0.1034,
+        "davies_bouldin": 2.7381,
+        "inertia": 588830.0703,
+        "smallest_cluster_%": 9.1881
+      },
+      {
+        "k": 5,
+        "silhouette": 0.0764,
+        "davies_bouldin": 2.7951,
+        "inertia": 571595.5652,
+        "smallest_cluster_%": 9.1881
+      },
+      {
+        "k": 6,
+        "silhouette": 0.0764,
+        "davies_bouldin": 2.6073,
+        "inertia": 551208.7338,
+        "smallest_cluster_%": 9.1881
+      },
+      {
+        "k": 7,
+        "silhouette": 0.0814,
+        "davies_bouldin": 2.7902,
+        "inertia": 539570.8197,
+        "smallest_cluster_%": 6.2908
+      },
+      {
+        "k": 8,
+        "silhouette": 0.0651,
+        "davies_bouldin": 2.8418,
+        "inertia": 530191.2204,
+        "smallest_cluster_%": 6.2908
+      }
+    ],
+    "cluster_casualty_mix_%": [
+      {
+        "cluster": 0,
+        "1": 91.81,
+        "2": 6.76,
+        "3+": 1.43,
+        "collisions": 23071
+      },
+      {
+        "cluster": 1,
+        "1": 68.33,
+        "2": 22.33,
+        "3+": 9.35,
+        "collisions": 88933
+      }
+    ]
+  },
+  "isolation_forest": {
+    "contamination": 0.02,
+    "n_flagged": 2241,
+    "pct_flagged": 2.0,
+    "kept": true
+  },
+  "rfe": {
+    "n_selected_columns": 5,
+    "n_total_columns": 65,
+    "selected_columns": [
+      "C_CONF_Rear-end",
+      "Weekday_Sun",
+      "Safety_Device_Not_Used_Yes",
+      "C_VEHS",
+      "Cyclist_Present"
+    ],
+    "features_kept": [
+      "C_CONF",
+      "Weekday",
+      "Safety_Device_Not_Used",
+      "Cyclist_Present",
+      "C_VEHS"
+    ],
+    "features_dropped": [
+      "C_TRAF",
+      "C_RSUR",
+      "C_RCFG",
+      "C_RALN",
+      "Heavy_Vehicle_Present",
+      "C_WTHR",
+      "Month",
+      "Hour_Period"
+    ],
+    "seconds": 23.8
+  },
+  "decision_tree": {
+    "baseline_all": {
+      "model": "DT baseline, all features",
+      "n_columns": 65.0,
+      "accuracy": 0.5254,
+      "precision_macro": 0.395,
+      "recall_macro": 0.4223,
+      "f1_macro": 0.3871,
+      "recall_1": 0.5901,
+      "recall_2": 0.3631,
+      "recall_3+": 0.3139,
+      "roc_auc_macro_ovr": 0.5893,
+      "fit_seconds": 0.8163,
+      "predict_seconds": 0.0127
+    },
+    "baseline_rfe": {
+      "model": "DT baseline, RFE features",
+      "n_columns": 5.0,
+      "accuracy": 0.4984,
+      "precision_macro": 0.4343,
+      "recall_macro": 0.4753,
+      "f1_macro": 0.4072,
+      "recall_1": 0.4962,
+      "recall_2": 0.5581,
+      "recall_3+": 0.3718,
+      "roc_auc_macro_ovr": 0.6753,
+      "fit_seconds": 0.136,
+      "predict_seconds": 0.002
+    },
+    "tuned": {
+      "model": "DT tuned (RFE-selected features)",
+      "n_columns": 5.0,
+      "accuracy": 0.5139,
+      "precision_macro": 0.4387,
+      "recall_macro": 0.4674,
+      "f1_macro": 0.4119,
+      "recall_1": 0.5144,
+      "recall_2": 0.605,
+      "recall_3+": 0.2829,
+      "roc_auc_macro_ovr": 0.6732,
+      "fit_seconds": 0.133,
+      "predict_seconds": 0.0018
+    },
+    "tuned_on": "RFE-selected features",
+    "best_params": {
+      "class_weight": "balanced",
+      "criterion": "entropy",
+      "max_depth": 5,
+      "max_features": "sqrt",
+      "min_samples_leaf": 9,
+      "min_samples_split": 347
+    },
+    "best_cv_f1_macro": 0.4062
+  }
+}
